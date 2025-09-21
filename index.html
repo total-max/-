@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>नवरात्री उत्सव शुभेच्छा</title>
+    <!-- धार्मिक थीम के लिए गूगल फ़ॉन्ट -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- पेज की स्टाइलिंग और थीम --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tiro Devanagari Marathi', serif;
+            background: radial-gradient(circle, #5c0a0a, #300505);
+            color: #FFD700; /* गोल्डन कलर */
+            text-align: center;
+            overflow-y: auto; /* Scroll करने के लिए */
+            padding: 20px;
+        }
+
+        /* आतिशबाजी के लिए कैनवास */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            background: rgba(43, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.2);
+            padding: 25px;
+            max-width: 500px;
+            margin: auto;
+            border: 2px solid #FFD700;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- शुभकामना संदेश (शेयर की हुई लिंक के लिए) --- */
+        #greeting-message {
+            display: none;
+            margin-bottom: 20px;
+        }
+
+        /* --- टेक्स्ट एनिमेशन --- */
+        .animated {
+            animation: fadeInDown 1.5s ease-in-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #ffc107;
+            font-size: 26px;
+            text-shadow: 2px 2px 5px #000;
+            line-height: 1.4;
+        }
+
+        h2 {
+            color: #ffffff;
+            font-size: 30px;
+            font-weight: bold;
+            margin-top: 5px;
+            text-shadow: 2px 2px 5px #c72c28;
+        }
+        
+        /* --- इमेज --- */
+        img {
+            max-width: 80%; /* साइज़ कम रखा गया है */
+            height: auto;
+            border-radius: 15px;
+            margin-top: 15px;
+            margin-bottom: 20px;
+            border: 3px solid #FFD700;
+            box-shadow: 0 0 20px #FFD700;
+        }
+
+        /* --- नाम डालने का बॉक्स और बटन --- */
+        .input-area {
+            margin-top: 20px;
+        }
+
+        #name-input {
+            width: 80%;
+            padding: 12px;
+            border: 2px solid #FFD700;
+            border-radius: 10px;
+            font-size: 16px;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.3);
+            color: #ffffff;
+            font-family: 'Tiro Devanagari Marathi', serif;
+        }
+
+        #name-input::placeholder {
+            color: #ccc;
+        }
+
+        /* --- WhatsApp शेयर बटन --- */
+        #share-btn {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            font-family: 'Tiro Devanagari Marathi', serif;
+            text-shadow: 1px 1px 3px #000;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        #share-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+        
+        #share-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #25D366;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        p {
+            font-size: 18px;
+            color: #f1f1f1;
+        }
+
+        /* --- विज्ञापन कंटेनर --- */
+        .ad-container {
+            margin: 20px 0; /* ऊपर और नीचे जगह */
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- *** टॉप विज्ञापन बैनर *** -->
+    <div class="ad-container">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '5c71f0b835f2c507f2066f0f5708c3c3',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/5c71f0b835f2c507f2066f0f5708c3c3/invoke.js"></script>
+    </div>
+
+    <div class="container">
+        <div id="greeting-message">
+            <h1 class="animated">नवरात्री उत्सव<br>या निमित्त आपणास हार्दिक शुभेच्छा..!!</h1>
+            <h2 class="animated" id="sender-name" style="animation-delay: 0.6s;"></h2>
+        </div>
+
+        <div id="main-title">
+             <h1>नवरात्री उत्सव<br>या निमित्त आपणास हार्दिक शुभेच्छा..!!</h1>
+        </div>
+
+        <img src="file_000000006a2461f4bc85c420d9a8179c.png" alt="Navratri Shubhechha">
+
+        <div class="input-area">
+            <p>तुमच्या मित्रांना शुभेच्छा पाठवण्यासाठी तुमचे नाव येथे लिहा:</p>
+            <input type="text" id="name-input" placeholder="तुमचे नाव येथे लिहा">
+            <br>
+            <button id="share-btn">
+                <svg viewBox="0 0 24 24"><path d="M12.04 2.01c-5.52 0-9.99 4.47-9.99 9.99 0 1.77.46 3.45 1.28 4.95L2.01 22l5.3-1.29c1.43.76 3.03 1.21 4.73 1.21 5.52 0 9.99-4.47 9.99-9.99s-4.47-9.99-9.99-9.99zM12.04 20.12c-1.55 0-3.02-.42-4.29-1.15l-3.01.73.74-2.94c-.8-1.33-1.28-2.88-1.28-4.51 0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.56-5.87c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.93-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2s-1.4-1.52-1.58-1.78c-.18-.26-.02-.4.1-.52.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.48-.4-.42-.54-.42h-.48c-.16 0-.42.06-.64.3.22.24-.84 1.02-.84 2.48s.86 2.88 1 3.08c.14.2.1.62 1.69 2.62 1.59 2 2.8 2.68 3.78 2.82.98.14 1.88.12 2.58-.06.76-.18 1.42-.74 1.62-1.44.2-.7.2-1.3.14-1.42-.06-.12-.22-.18-.46-.3z"></path></svg>
+                <span>WhatsApp वर शेअर करा</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- *** बॉटम विज्ञापन बैनर *** -->
+    <div class="ad-container">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : '5c71f0b835f2c507f2066f0f5708c3c3',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/5c71f0b835f2c507f2066f0f5708c3c3/invoke.js"></script>
+    </div>
+
+    <script>
+    // --- आतिशबाजी का कोड ---
+    const canvas = document.getElementById('fireworks-canvas'); const ctx = canvas.getContext('2d'); canvas.width = window.innerWidth; canvas.height = window.innerHeight; let fireworks = []; let particles = [];
+    function Firework(sx, sy, tx, ty) { this.x = sx; this.y = sy; this.sx = sx; this.sy = sy; this.tx = tx; this.ty = ty; this.distanceToTarget = Math.sqrt(Math.pow(tx - sx, 2) + Math.pow(ty - sy, 2)); this.distanceTraveled = 0; this.coordinates = []; this.coordinateCount = 3; while(this.coordinateCount--) { this.coordinates.push([this.x, this.y]); } this.angle = Math.atan2(ty - sy, tx - sx); this.speed = 2; this.acceleration = 1.05; this.brightness = Math.random() * 50 + 50; this.targetRadius = 1; }
+    Firework.prototype.update = function(index) { this.coordinates.pop(); this.coordinates.unshift([this.x, this.y]); if (this.targetRadius < 8) { this.targetRadius += 0.3; } else { this.targetRadius = 1; } this.speed *= this.acceleration; let vx = Math.cos(this.angle) * this.speed; let vy = Math.sin(this.angle) * this.speed; this.distanceTraveled = Math.sqrt(Math.pow(this.x - this.sx, 2) + Math.pow(this.y - this.sy, 2)); if (this.distanceTraveled >= this.distanceToTarget) { createParticles(this.tx, this.ty); fireworks.splice(index, 1); } else { this.x += vx; this.y += vy; } };
+    Firework.prototype.draw = function() { ctx.beginPath(); ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]); ctx.lineTo(this.x, this.y); ctx.strokeStyle = 'hsl(' + Math.random() * 360 + ', 100%, ' + this.brightness + '%)'; ctx.stroke(); };
+    function Particle(x, y) { this.x = x; this.y = y; this.coordinates = []; this.coordinateCount = 5; while(this.coordinateCount--) { this.coordinates.push([this.x, this.y]); } this.angle = Math.random() * Math.PI * 2; this.speed = Math.random() * 10 + 1; this.friction = 0.95; this.gravity = 1; this.hue = Math.random() * 360; this.brightness = Math.random() * 50 + 50; this.alpha = 1; this.decay = Math.random() * 0.03 + 0.015; }
+    Particle.prototype.update = function(index) { this.coordinates.pop(); this.coordinates.unshift([this.x, this.y]); this.speed *= this.friction; this.x += Math.cos(this.angle) * this.speed; this.y += Math.sin(this.angle) * this.speed + this.gravity; this.alpha -= this.decay; if (this.alpha <= this.decay) { particles.splice(index, 1); } };
+    Particle.prototype.draw = function() { ctx.beginPath(); ctx.moveTo(this.coordinates[this.coordinates.length - 1][0], this.coordinates[this.coordinates.length - 1][1]); ctx.lineTo(this.x, this.y); ctx.strokeStyle = 'hsla(' + this.hue + ', 100%, ' + this.brightness + '%, ' + this.alpha + ')'; ctx.stroke(); };
+    function createParticles(x, y) { let particleCount = 30; while (particleCount--) { particles.push(new Particle(x, y)); } }
+    function loop() { requestAnimationFrame(loop); ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0, 0, 0, 0.5)'; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.globalCompositeOperation = 'lighter'; for (let i = fireworks.length - 1; i >= 0; i--) { fireworks[i].draw(); fireworks[i].update(i); } for (let i = particles.length - 1; i >= 0; i--) { particles[i].draw(); particles[i].update(i); } if (Math.random() < 0.15) { fireworks.push(new Firework(canvas.width / 2, canvas.height, Math.random() * canvas.width, Math.random() * canvas.height / 2)); } }
+    window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+    loop();
+
+    // --- मुख्य शुभकामना ऐप का लॉजिक ---
+    document.addEventListener('DOMContentLoaded', function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const senderName = urlParams.get('name');
+        if (senderName) { const cleanName = decodeURIComponent(senderName); const greetingDiv = document.getElementById('greeting-message'); const nameDisplay = document.getElementById('sender-name'); const mainTitle = document.getElementById('main-title'); nameDisplay.textContent = "From: " + cleanName; mainTitle.style.display = 'none'; greetingDiv.style.display = 'block'; }
+        const shareBtn = document.getElementById('share-btn');
+        shareBtn.addEventListener('click', function() {
+            const yourNameInput = document.getElementById('name-input');
+            const yourName = yourNameInput.value.trim();
+            if (yourName === "") { alert("कृपया तुमचे नाव लिहा!"); return; }
+            const baseUrl = window.location.href.split('?')[0];
+            const shareableLink = `${baseUrl}?name=${encodeURIComponent(yourName)}`;
+            const message = `*${yourName}* यांनी तुम्हाला नवरात्रीच्या हार्दिक शुभेच्छा पाठवल्या आहेत! ✨\n\nतुमच्या स्वतःच्या शुभेच्छा तयार करण्यासाठी खालील लिंकवर क्लिक करा:\n👇👇\n${shareableLink}`;
+            const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        });
+    });
+    </script>
+</body>
+</html>
